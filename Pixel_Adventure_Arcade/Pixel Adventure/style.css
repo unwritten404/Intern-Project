@@ -570,3 +570,20 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* World Tour */
+.world-heading{grid-column:1/-1;margin:8px 0 2px;color:#cce8ff;font-size:13px;text-align:left;letter-spacing:.06em}
+.level-grid{grid-template-columns:repeat(auto-fit,minmax(72px,1fr));max-height:250px;gap:7px}
+.level-card{height:auto;min-height:86px;padding:7px 3px;border-top:2px solid var(--world);gap:3px}
+.level-card small{font-size:9px;line-height:1.15;white-space:normal;text-align:center}
+.level-card .level-stars{color:#ffd36b;font-size:13px;letter-spacing:1px}
+#spriteGallery:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:180px;overflow:auto;margin:10px 0}
+#spriteGallery figure{margin:0;background:#142a44;padding:6px;min-width:0;border-radius:6px}
+#spriteGallery img{width:100%;height:48px;object-fit:contain;image-rendering:pixelated}
+#spriteGallery figcaption{font-size:8px;color:#c4d6ee;overflow-wrap:anywhere}
+.menu-card{animation:menu-in .19s ease-out} @keyframes menu-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.menu-primary:active,.menu-secondary:active,.scene-button:active{transform:scale(.96)}
+@media(max-width:600px){.level-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:155px}.level-card{min-height:64px}.level-card small{font-size:8px}}
+
+/* Arcade notification stays clear of the score HUD. */
+.scene-toast { top: auto; bottom: 7%; max-width: 85%; }

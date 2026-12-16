@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#12233b">
-  <title>Pixel Adventure — Demo</title>
+  <title>Pixel Adventure — Arcade Rooms</title>
   <link rel="stylesheet" href="style.css">
   <script src="game.js" defer></script>
 </head>
@@ -13,7 +13,7 @@
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="Pixel Adventure home">
         <span class="brand-mark" aria-hidden="true">P</span>
-        <span>PIXEL <strong>ADVENTURE</strong><small>SPRITE WORLD DEMO</small></span>
+        <span>PIXEL <strong>ADVENTURE</strong><small>ARCADE ROOMS</small></span>
       </a>
       <div class="scene-controls" aria-label="Scene navigation">
         <div class="scene-title">
@@ -45,7 +45,7 @@
     <section class="game-panel" aria-label="Pixel Adventure demo">
       <div class="game-meta">
         <div>
-          <p class="eyebrow" id="levelEyebrow">LEVEL 01 <span>·</span> 50 WORLDS</p>
+          <p class="eyebrow" id="levelEyebrow">LEVEL 01 <span>·</span> 5 CHAPTERS</p>
           <h1 id="levelTitle">Green Hills</h1>
           <p class="level-subtitle"><span id="difficultyBadge">EASY</span><span id="livesLabel">♥ 6</span><span id="scoreLabel">SCORE 0000</span></p>
         </div>
@@ -65,10 +65,10 @@
             <p class="menu-copy" id="menuCopy">Pick a pixel pal, then jump into a world full of fruit and surprises.</p>
             <div class="difficulty-picker" id="difficultyPicker" aria-label="Choose difficulty">
               <button type="button" class="difficulty-option selected" data-difficulty="easy">
-                <strong>Easy</strong><span>Roomy jumps · 6 hearts</span>
+                <strong>Easy</strong><span>Lower fruit target · 6 hearts</span>
               </button>
               <button type="button" class="difficulty-option" data-difficulty="medium">
-                <strong>Medium</strong><span>More traps · 4 hearts</span>
+                <strong>Medium</strong><span>Higher fruit target · 4 hearts</span>
               </button>
               <button type="button" class="difficulty-option" data-difficulty="hard">
                 <strong>Hard</strong><span>Precision · 2 hearts</span>
@@ -103,7 +103,7 @@
               </div>
               <img id="guideImage" src="assests/20 Enemies.png" alt="The asset pack's illustrated enemy collection">
               <p>Meet the curious creatures and characters from your sprite collection.</p>
-              <button type="button" class="guide-close" id="guideClose">Back to adventure menu</button>
+              <button type="button" class="guide-close" id="galleryToggle">Browse all 175 original sprites</button><div id="spriteGallery" hidden></div><button type="button" class="guide-close" id="guideClose">Back to adventure menu</button>
             </section>
             <div class="menu-actions">
               <button class="menu-primary" id="menuPrimary" type="button">
@@ -120,25 +120,26 @@
               <img src="assests/Menu/Buttons/Achievements.png" alt="">
               <span>Open the sprite field guide</span>
             </button>
-            <p class="menu-tip" id="menuTip"><kbd>←</kbd><kbd>→</kbd> move <span>·</span> <kbd>↑</kbd> jump <span>·</span> jump again in midair</p>
+            <p class="menu-tip" id="menuTip"><kbd>←</kbd><kbd>→</kbd> move <span>·</span> <kbd>↑</kbd> jump <span>·</span> double jump <span>·</span> <kbd>Shift</kbd> dash</p>
           </div>
         </section>
         <div class="scene-toast" id="sceneToast" aria-live="polite"></div>
       </div>
       <footer class="game-footer">
-        <p><kbd>←</kbd><kbd>→</kbd> Move <span class="footer-divider">/</span> <kbd>↑</kbd> Jump <span class="footer-divider">/</span> <kbd>Esc</kbd> Pause</p>
+        <p><kbd>←</kbd><kbd>→</kbd> Move <span class="footer-divider">/</span> <kbd>↑</kbd> Jump <span class="footer-divider">/</span> <kbd>Shift</kbd> Dash <span class="footer-divider">/</span> <kbd>Esc</kbd> Pause</p>
         <div class="footer-right">
-          <p class="animation-note"><span class="live-dot"></span> Pixel animation <strong>20 FPS</strong></p>
+          <p class="animation-note"><span class="live-dot"></span> Pixel animation <strong>120 Hz physics</strong></p>
           <div class="mobile-controls" aria-label="Touch controls">
             <button type="button" data-key="ArrowLeft" aria-label="Move left">←</button>
             <button type="button" data-key="ArrowRight" aria-label="Move right">→</button>
             <button type="button" data-key="ArrowUp" aria-label="Jump">↑</button>
+            <button type="button" data-key="Shift" aria-label="Dash">»</button>
           </div>
         </div>
       </footer>
     </section>
 
-    <p class="page-note">Explore 50 stages across 7 themed worlds, all built from your sprite pack. Choose a challenge, collect fruit, and reach the finish.</p>
+    <p class="page-note">Explore 50 challenge rooms across 5 chapters. Collect enough fruit to unlock the exit, beat par times, earn 3 stars and discover every sprite in the field guide. M: mute · R: restart.</p>
   </main>
 </body>
 </html>
