@@ -1,12 +1,14 @@
 (() => {
   const heroes = [
-    { id: "clover", name: "Clover", image: "assets/hero/clover.png" },
-    { id: "ember", name: "Ember", image: "assets/hero/ember.png" },
-    { id: "sunny", name: "Sunny", image: "assets/hero/sunny.png" },
-    { id: "violet", name: "Violet", image: "assets/hero/violet.png" }
+    { id: "clover", name: "Pip", image: "assets/hero/clover.png" },
+    { id: "ember", name: "Bella", image: "assets/hero/ember.png" },
+    { id: "sunny", name: "Minty", image: "assets/hero/sunny.png" },
+    { id: "violet", name: "Rainbow", image: "assets/hero/violet.png" }
   ];
   const get = id => document.getElementById(id);
-  const selected = localStorage.getItem("iggleHero");
+  const read = (key, fallback) => { try { return localStorage.getItem(key) || fallback; } catch { return fallback; } };
+  const write = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+  const selected = read("iggleHero", "clover");
   let pendingHero = heroes.some(hero => hero.id === selected) ? selected : heroes[0].id;
 
   function showScreen(id) {
@@ -15,6 +17,15 @@
       screen.hidden = !active;
       screen.classList.toggle("active", active);
     });
+    if(id==="mainMenu")refreshSummary();
+    if(id==="settingsMenu")loadSettings();
+  }
+
+  function refreshSummary(){
+    const d=read("iggleDifficulty","normal");
+    get("menuDifficulty").textContent=d[0].toUpperCase()+d.slice(1);
+    get("menuWorld").textContent=({grass:"Grass Grove",ice:"Ice Cavern",volcano:"Volcano Ridge"})[read("iggleWorld","grass")]||"Grass Grove";
+    get("menuBest").textContent="Best "+(Number(read("spiritTrailBest-adventure-"+d,0))||0).toLocaleString();
   }
 
   function updateHeroPreview() {
@@ -49,12 +60,12 @@
   document.querySelectorAll("[data-screen]").forEach(button => {
     button.addEventListener("click", () => showScreen(button.dataset.screen));
   });
-  document.querySelector('[data-screen="heroMenu"]').addEventListener("click", () => {
-    pendingHero = localStorage.getItem("iggleHero") || heroes[0].id;
+  document.querySelectorAll('[data-screen="heroMenu"]').forEach(button => button.addEventListener("click", () => {
+    pendingHero = read("iggleHero", heroes[0].id);
     renderHeroes();
-  });
+  }));
   get("confirmHero").addEventListener("click", () => {
-    localStorage.setItem("iggleHero", pendingHero);
+    write("iggleHero", pendingHero);
     updateHeroPreview();
     showScreen("mainMenu");
   });
@@ -62,15 +73,34 @@
   const difficulty = get("difficulty");
   const world = get("world");
   const sound = get("sound");
-  difficulty.value = localStorage.getItem("iggleDifficulty") || "normal";
-  world.value = localStorage.getItem("iggleWorld") || "grass";
-  sound.checked = localStorage.getItem("iggleSound") === "on";
+  const music = get("music"),musicVolume=get("musicVolume"),effectsVolume=get("effectsVolume");
+  const audio=window.SpiritAudio;
+  const graphics=get("graphics"),guide=get("guide");
+  function loadSettings(){
+    const settings=audio.settings();
+    difficulty.value=read("iggleDifficulty","normal");
+    world.value=read("iggleWorld","grass");
+    graphics.value=read("spiritGraphics","full");
+    guide.checked=read("spiritGuide","on")!=="off";
+    sound.checked=settings.effectsEnabled;music.checked=settings.musicEnabled;
+    musicVolume.value=Math.round(settings.musicVolume*100);effectsVolume.value=Math.round(settings.effectsVolume*100);
+  }
+  loadSettings();
+  document.addEventListener("click",e=>{if(e.target.closest("button")){audio.effect("button");audio.playMusic(read("iggleWorld","grass"));}});
+  musicVolume.addEventListener("input",()=>audio.setVolume("music",musicVolume.value/100));
+  effectsVolume.addEventListener("change",()=>{audio.setVolume("effects",effectsVolume.value/100);audio.effect("button");});
+  music.addEventListener("change",()=>{audio.setMusic(music.checked);if(music.checked)audio.playMusic(world.value);});
+  sound.addEventListener("change",()=>{audio.setEffects(sound.checked);audio.effect("button");});
   get("saveSettings").addEventListener("click", () => {
-    localStorage.setItem("iggleDifficulty", difficulty.value);
-    localStorage.setItem("iggleWorld", world.value);
-    localStorage.setItem("iggleSound", sound.checked ? "on" : "off");
+    write("iggleDifficulty", difficulty.value);
+    write("iggleWorld", world.value);
+    write("spiritGraphics",graphics.value);write("spiritGuide",guide.checked?"on":"off");
+    audio.setEffects(sound.checked);audio.setMusic(music.checked);
+    audio.setVolume("music",musicVolume.value/100);audio.setVolume("effects",effectsVolume.value/100);
+    audio.playMusic(world.value);
     showScreen("mainMenu");
   });
 
-  updateHeroPreview();
+  updateHeroPreview();refreshSummary();
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")showScreen("mainMenu");});
 })();

@@ -4,28 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#6cc24a">
-  <title>Iggle Pop — Mossy's Maze</title>
+  <title>Mossy’s Spirit Trail</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="menu-page">
   <main class="menu-shell">
+    <header class="menu-top"><a class="game-brand" href="intro.html"><span class="brand-mark">✦</span> SPIRIT TRAIL</a><button class="btn quiet" data-screen="settingsMenu" type="button" aria-label="Open settings">⚙ Settings</button></header>
     <section class="menu-screen active" id="mainMenu" aria-labelledby="gameTitle">
-      <p class="eyebrow">A little adventure awaits</p>
-      <h1 class="title" id="gameTitle">Iggle <span>Pop</span></h1>
-      <div class="hero-preview" aria-hidden="true">
-        <img id="heroPreview" src="assets/hero/clover.png" alt="">
+      <div class="hero-art">
+        <div class="scene-halo" aria-hidden="true"></div>
+        <span class="scene-spark s1" aria-hidden="true">✦</span><span class="scene-spark s2" aria-hidden="true">✧</span><span class="scene-spark s3" aria-hidden="true">✦</span>
+        <div class="scene-floor" aria-hidden="true"></div>
+        <div class="hero-preview"><img id="heroPreview" src="assets/hero/clover.png" alt=""></div>
+        <div class="plush-preview" aria-label="Four spirits to rescue">
+          <span style="--spirit:#79e58a"><img src="assets/spirit/emerald.webp" alt="Fern"></span>
+          <span style="--spirit:#ff8582"><img src="assets/spirit/ruby.webp" alt="Ember"></span>
+          <span style="--spirit:#70d7ff"><img src="assets/spirit/saphire.webp" alt="Dew"></span>
+          <span style="--spirit:#ffe17a"><img src="assets/spirit/sunbeam.webp" alt="Glimmer"></span>
+        </div>
+        <button class="hero-picker" type="button" data-screen="heroMenu"><span id="heroCaption">Your hero: Pip</span><span>Change ›</span></button>
       </div>
-      <p class="hero-caption" id="heroCaption">Your hero: Clover</p>
-      <div class="menu-buttons">
-        <a class="btn primary" href="index.html">Start to play</a>
-        <button class="btn" type="button" data-screen="heroMenu">Choose hero</button>
-        <button class="btn" type="button" data-screen="settingsMenu">Settings</button>
+      <div class="menu-content">
+        <h1 class="title" id="gameTitle">Spirit<br><span>Trail<span class="title-spark" aria-hidden="true">✦</span></span></h1>
+        <p class="menu-help">Free the lost spirits, build a colorful rescue chain, and bring everyone home.</p>
+        <div class="menu-buttons">
+          <a class="btn primary adventure-link" href="index.html"><span>Start adventure<small>6 stages · 3 magical worlds</small></span><span aria-hidden="true">▶</span></a>
+          <a class="btn sprint-link" href="index.html?mode=sprint"><span>90-second sprint<small>Race against the clock</small></span><span aria-hidden="true">⚡</span></a>
+          <button class="btn secondary" type="button" data-screen="howMenu">How to play <span aria-hidden="true">?</span></button>
+        </div>
+        <div class="menu-summary"><span id="menuDifficulty">Normal</span><span>·</span><span id="menuWorld">Grass Grove</span><span>·</span><span id="menuBest">Best 0</span></div>
       </div>
-      <p class="menu-help">Guide Mossy through the maze, gather the spirits, and find their shrines.</p>
+    </section>
+    <section class="menu-screen" id="howMenu" aria-labelledby="howTitle" hidden>
+      <h2 class="subtitle" id="howTitle">How to play</h2>
+      <div class="instructions">
+        <div><img src="assets/spirit/emerald.webp" alt=""><span><strong>Free the spirits</strong><small>Walk into their bubbles. They'll follow you!</small></span></div>
+        <div><img src="assets/base/emerald_grove.png" alt=""><span><strong>Find their home</strong><small>Take each color to its matching shrine. Matching groups earn combos.</small></span></div>
+        <div><img src="assets/villains/evilClouds.webp" alt=""><span><strong>Watch out for Brambles</strong><small>Avoid enemies. Dash away or collect Guard and Freeze power-ups.</small></span></div>
+      </div>
+      <p class="menu-help"><strong>Move:</strong> WASD, arrow keys, touch arrows or tap a tile.<br><strong>Dash:</strong> Space / Shift. <strong>Pause:</strong> P / Escape.</p>
+      <button class="btn primary" type="button" data-screen="mainMenu">Got it!</button>
     </section>
 
     <section class="menu-screen" id="heroMenu" aria-labelledby="heroTitle" hidden>
-      <p class="eyebrow">Pick your adventurer</p>
+      
       <h2 class="subtitle" id="heroTitle">Choose your hero</h2>
       <div class="hero-grid" id="heroGrid"></div>
       <div class="menu-buttons horizontal">
@@ -35,11 +57,11 @@
     </section>
 
     <section class="menu-screen" id="settingsMenu" aria-labelledby="settingsTitle" hidden>
-      <p class="eyebrow">Make it your own</p>
+      
       <h2 class="subtitle" id="settingsTitle">Settings</h2>
       <div class="settings-card">
         <label class="setting-row" for="difficulty">
-          <span><strong>Difficulty</strong><small>Changes how quickly the Bramble Bot patrols</small></span>
+          <span><strong>Difficulty</strong><small>Changes enemy speed and starting lives</small></span>
           <select id="difficulty">
             <option value="easy">Easy</option>
             <option value="normal">Normal</option>
@@ -47,19 +69,39 @@
           </select>
         </label>
         <label class="setting-row" for="world">
-          <span><strong>World</strong><small>Choose the maze terrain and rock platforms</small></span>
+          <span><strong>World</strong><small>Choose the adventure’s starting world</small></span>
           <select id="world">
             <option value="grass">Grass Grove</option>
             <option value="ice">Ice Cavern</option>
             <option value="volcano">Volcano Ridge</option>
           </select>
         </label>
+        <label class="setting-row" for="music">
+          <span><strong>Background music</strong><small>Original music changes with each world</small></span>
+          <input id="music" type="checkbox">
+        </label>
+        <label class="setting-row volume-row" for="musicVolume">
+          <span><strong>Music volume</strong></span>
+          <input id="musicVolume" type="range" min="0" max="100" step="5" aria-label="Music volume">
+        </label>
         <label class="setting-row" for="sound">
-          <span><strong>Sound effects</strong><small>Play little sounds for game events</small></span>
+          <span><strong>Sound effects</strong><small>Bubble pops, combos, dash and power-ups</small></span>
           <input id="sound" type="checkbox">
         </label>
+        <label class="setting-row volume-row" for="effectsVolume">
+          <span><strong>Sound effect volume</strong></span>
+          <input id="effectsVolume" type="range" min="0" max="100" step="5" aria-label="Sound effect volume">
+        </label>
+        <label class="setting-row" for="graphics">
+          <span><strong>Visual effects</strong><small>Battery saver uses a lower frame rate and fewer particles.</small></span>
+          <select id="graphics"><option value="full">Full</option><option value="low">Battery saver</option></select>
+        </label>
+        <label class="setting-row" for="guide">
+          <span><strong>Route guide</strong><small>Shows the path when you select a tile or shrine.</small></span>
+          <input id="guide" type="checkbox">
+        </label>
         <div class="setting-row controls-row">
-          <span><strong>Controls</strong><small>Move with the arrow keys or WASD</small></span>
+          <span><strong>Controls</strong><small>Arrow keys / WASD or click a tile. Hold Space or Shift to dash.</small></span>
           <span class="key-hint" aria-hidden="true">↑ ↓ ← →</span>
         </div>
       </div>
@@ -69,6 +111,7 @@
       </div>
     </section>
   </main>
+  <script src="audio.js"></script>
   <script src="intro.js"></script>
 </body>
 </html>

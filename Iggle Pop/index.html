@@ -3,37 +3,96 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#6cc24a">
-  <title>Iggle Pop — The Maze</title>
+  <meta name="theme-color" content="#122f36">
+  <title>Mossy’s Spirit Trail — Rescue</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="game-page">
   <main class="game-shell">
-    <header class="game-hud">
-      <a class="btn small" href="intro.html">Main menu</a>
-      <div class="hud-stats" aria-label="Game statistics">
-        <span id="heroLabel">Clover</span>
-        <span>Score <strong id="score">0</strong></span>
-        <span>Lives <strong id="lives">3</strong></span>
-        <span>Spirits <strong id="spiritCount">0/4</strong></span>
-      </div>
+    <header class="arcade-header">
+      <a class="back-link" href="intro.html">← Main menu</a>
+      <div class="game-brand"><span class="brand-mark">✦</span> SPIRIT <span>TRAIL</span></div>
+      <div class="header-actions"><button class="audio-toggle" id="musicToggle" type="button" aria-pressed="true">♪ Music on</button><button class="audio-toggle" id="sfxToggle" type="button" aria-pressed="true">◉ SFX on</button><button class="pause-button" id="pauseBtn" type="button">Ⅱ Pause</button></div>
     </header>
-    <div class="board-wrap">
-      <canvas id="game" width="840" height="600" aria-label="Maze game. Move with arrow keys or WASD."></canvas>
-      <section class="game-overlay" id="gameOverlay" hidden aria-live="polite">
-        <div class="overlay-card">
-          <p class="eyebrow">Iggle Pop</p>
-          <h1 id="resultTitle">The maze is complete!</h1>
-          <p id="resultText"></p>
-          <div class="menu-buttons horizontal">
-            <a class="btn" href="intro.html">Main menu</a>
-            <button class="btn primary" id="playAgain" type="button">Play again</button>
-          </div>
-        </div>
-      </section>
+    <div class="level-line">
+      <div><p class="world-label" id="worldLabel">Grass Grove · Stage 1 of 6</p><h1 id="stageName">Meadow crossing</h1></div>
+      <div class="stage-dots" id="stageDots" aria-label="Stage progress"></div>
     </div>
-    <p class="game-hint">Move: <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · Bring each spirit to its matching shrine · Avoid the Bramble Bot!</p>
+    <section class="metrics" aria-label="Game statistics">
+      <div class="metric"><span>SCORE</span><strong id="score">0</strong></div>
+      <div class="metric"><span>RESCUED</span><strong id="spiritCount">0/12</strong><div class="rescue-track"><i id="rescueFill"></i></div></div>
+      <div class="metric"><span>HEARTS</span><strong id="lives" class="heart-stat">♥ ♥ ♥</strong></div>
+      <div class="metric"><span id="timeLabel">TIME</span><strong id="clock">00:00</strong></div>
+    </section>
+    <div class="arcade-layout">
+      <div>
+        <div class="board-wrap">
+          <canvas id="game" tabindex="0" width="840" height="600" aria-label="Spirit rescue maze. Use arrow keys or WASD to move, Space or Shift to dash, P to pause."></canvas>
+          <section class="game-overlay" id="gameOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="resultTitle" aria-describedby="resultText">
+            <div class="overlay-card">
+              <p class="eyebrow" id="resultEyebrow">Spirit Trail</p>
+              <div class="result-emblem" id="resultEmblem">✦</div>
+              <h2 id="resultTitle">Ready?</h2>
+              <p id="resultText"></p>
+              <div class="ready-guide" id="readyGuide">
+                <span><img src="assets/spirit/emerald.webp" alt="">Pop bubbles</span><span><img src="assets/base/emerald_grove.png" alt="">Match colors</span><span><img src="assets/villains/evilClouds.webp" alt="">Avoid enemies</span>
+              </div>
+              <div class="menu-buttons horizontal">
+                <a class="btn" href="intro.html">Main menu</a>
+                <button class="btn primary" id="playAgain" type="button">Start rescue</button>
+              </div>
+              <button class="reset-link" id="restartBtn" type="button" hidden>Restart stage</button>
+            </div>
+          </section>
+        </div>
+        <div class="status-banner"><span class="status-light" aria-hidden="true"></span><p id="statusMessage" role="status">Guide your spirits to safety.</p></div>
+        <div class="control-row" aria-label="Game controls">
+          <div class="directions">
+            <button class="control" data-key="arrowleft" aria-label="Move left">←</button>
+            <button class="control" data-key="arrowup" aria-label="Move up">↑</button>
+            <button class="control" data-key="arrowdown" aria-label="Move down">↓</button>
+            <button class="control" data-key="arrowright" aria-label="Move right">→</button>
+          </div>
+          <button class="control dash-control" id="dashControl" data-key=" " aria-label="Hold to dash">⚡ Dash</button>
+        </div>
+        <p class="game-hint">Move with arrows / WASD or click a tile · Hold Space or Shift to dash · P to pause</p>
+      </div>
+      <aside class="side-panel" aria-label="Rescue guide">
+        <div class="hero-strip">
+          <img id="heroIcon" src="assets/hero/clover.png" alt="">
+          <div><span>YOUR HERO</span><strong id="heroLabel">Pip</strong></div>
+        </div>
+        <div class="panel-section">
+          <div class="panel-heading"><span>Rescue chain</span><strong id="chainCount">0</strong></div>
+          <div id="chainList" class="chain-list" aria-label="Spirit chain"></div>
+          <p class="chain-note" id="chainNote">Pop bubbles to grow your chain.</p>
+        </div>
+        <div class="panel-section shrine-section">
+          <div class="panel-heading"><span>Matching shrines</span><small>Tap to go</small></div>
+          <div id="shrineList" class="shrine-list"></div>
+        </div>
+        <div class="panel-section">
+          <div class="panel-heading"><span>Dash energy</span><strong id="dashLabel">100%</strong></div>
+          <div class="energy-track" role="progressbar" aria-label="Dash energy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="dashTrack"><div id="dashFill"></div></div>
+          <div class="power-status" id="powerStatus">No active power-up</div>
+        </div>
+        <div class="panel-section last-section">
+          <div class="panel-heading"><span>Best combo</span><strong id="comboRecord">—</strong></div>
+          <div class="panel-heading"><span>High score</span><strong id="highScore">0</strong></div>
+          
+        </div>
+      </aside>
+    </div>
+    <details class="how-to"><summary>How to play & power-ups</summary>
+      <div class="help-grid">
+        <p><strong>1. Free</strong> Walk into bubble-trapped spirits. They'll join your rescue chain.</p>
+        <p><strong>2. Match</strong> Step on the matching shrine to send home all spirits of its color. Adjacent matching spirits earn increasing combo points.</p>
+        <p><strong>3. Protect</strong> Bramble plushies can cut a chain or cost you a heart. Recover dropped spirits!</p>
+        <p><strong>Power-ups</strong> ❄ Freeze stops brambles, ◇ Guard protects you, ↕ Sort groups your chain by color. Collect them by walking over their tiles.</p>
+      </div>
+    </details>
   </main>
+  <script src="audio.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
